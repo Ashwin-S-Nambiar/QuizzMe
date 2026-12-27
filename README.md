@@ -18,7 +18,7 @@
 
 the source of **[quizzme.ashwin.co.in](https://quizzme.ashwin.co.in)**. quick trivia rounds on 24 topics, with the questions pulled live from [open trivia db](https://opentdb.com/api_config.php), so i don't know what's next either.
 
-it is a react spa with no server and no account. your scores stay in your browser. the questions are not the interesting part, since someone else wrote them. the interesting parts are living inside a free api that allows one request every five seconds without making you feel it, and the small sounds, which are synthesized on the spot rather than shipped as files.
+it is a react spa with no server and no account, and your scores stay in your browser. the api is free and allows one question request every five seconds, so the app queues them and tries not to let you feel it. the sounds are synthesized on the spot, so there are no audio files.
 
 ## what it does
 
@@ -58,7 +58,7 @@ it is a react spa with no server and no account. your scores stay in your browse
 
 ## one request every five seconds
 
-open trivia db is free and asks for one question request every five seconds per ip. hit it faster and you get a 429, or a `response_code` of 5. rather than hope, the client plans for it.
+open trivia db is free and asks for one question request every five seconds per ip. hit it faster and you get a 429, or a `response_code` of 5. so the client queues its own requests.
 
 ```js
 let chain = Promise.resolve();
@@ -87,7 +87,7 @@ function throttle(signal, onWait) {
 - **the token stays warm.** it is reused until it has sat idle for five and a half hours, just inside the six open trivia db allows, and every successful round resets that clock.
 - **the cheap calls skip the queue.** topics are cached for a week, counts per topic for the session, and neither counts against the question limit.
 
-## the sounds are made, not played
+## how the sounds are made
 
 there are no audio files. every knock, riffle and chime is built from oscillators, filtered noise and gain envelopes in the web audio api, the moment it plays, and each one is paired with a haptic pattern:
 
@@ -124,7 +124,7 @@ amp.gain.exponentialRampToValueAtTime(0.0001, t + dur);
 - **printed topic colours.** yellow, blue, green, pink and orange across the top of each card, with difficulty as dots.
 - **two families.** gabarito for anything printed on a card or a button, instrument sans for what you read. sentence case everywhere, no capitals for effect.
 - **feedback you can't miss.** answers tick or strike through as you watch, and a banner along the bottom turns green or red with the right answer in it.
-- **motion that means something.** cards are dealt, thrown and pulled back, and the verdict is stamped. a few durations, one ease-out curve, no blur.
+- **motion.** cards are dealt, thrown and pulled back, and the verdict is stamped. a few durations, one ease-out curve, no blur.
 - **phones first.** 44 px touch targets, safe-area padding, and actions pinned to the bottom where thumbs are.
 - **reduced motion.** movement becomes fades when the system asks for it.
 
