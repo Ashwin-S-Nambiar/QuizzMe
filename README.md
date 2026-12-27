@@ -201,4 +201,4 @@ questions come from [open trivia db](https://opentdb.com/), licensed under [cc b
 
 ---
 
-[quizzme.ashwin.co.in](https://quizzme.ashwin.co.in) · [ashwin.co.in](https://ashwin.co.in) · [notes](https://notes.ashwin.co.in) · [x](https://x.com/ashwinnambiar11) · [github](https://github.com/Ashwin-S-Nambiar)
+[quizzme.ashwin.co.in](https://quizzme.ashwin.co.in) · [ashwin.co.in](https://ashwin.co.in) · [notes](https://inspect.ashwin.co.in) · [x](https://x.com/ashwinnambiar11) · [github](https://github.com/Ashwin-S-Nambiar)
